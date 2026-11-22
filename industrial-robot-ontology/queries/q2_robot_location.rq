@@ -1,0 +1,17 @@
+PREFIX iro: <https://example.org/industrial-robot-ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?place
+WHERE {
+  VALUES (?robot ?when) {
+    (iro:robotA "2025-04-15T10:03:00Z"^^xsd:dateTimeStamp)
+  }
+  ?robot iro:hasLocationAssertion ?location .
+  ?location a iro:RobotLocation ; iro:atPlace ?place ; iro:validDuring ?interval .
+  ?interval iro:hasBeginning/time:inXSDDateTimeStamp ?begin ;
+            iro:hasEnd/time:inXSDDateTimeStamp ?end .
+  FILTER (xsd:dateTime(STR(?begin)) <= xsd:dateTime(STR(?when)) &&
+          xsd:dateTime(STR(?when)) < xsd:dateTime(STR(?end)))
+}
+ORDER BY ?place

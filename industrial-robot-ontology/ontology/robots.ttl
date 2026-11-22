@@ -1,0 +1,168 @@
+@prefix iro:  <https://example.org/industrial-robot-ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/industrial-robot-ontology/robots>
+    a owl:Ontology ;
+    rdfs:label "Industrial Robot Ontology — Robots"@en ;
+    rdfs:comment "Robot-specific classes and time-qualified location, holding, picking, releasing, and availability vocabulary."@en ;
+    owl:versionInfo "0.1.0" ;
+    owl:imports
+        <https://example.org/industrial-robot-ontology/machines> ,
+        <https://example.org/industrial-robot-ontology/events> .
+
+iro:Robot
+    a owl:Class ;
+    rdfs:subClassOf iro:Machine, iro:Agent ;
+    rdfs:label "Robot"@en ;
+    rdfs:comment "An industrial robot that is modeled as both a machine and an agent."@en .
+
+iro:PickEvent
+    a owl:Class ;
+    rdfs:subClassOf iro:Action ;
+    rdfs:label "Pick event"@en ;
+    rdfs:comment "An action in which a robot picks a physical object."@en .
+
+iro:ReleaseEvent
+    a owl:Class ;
+    rdfs:subClassOf iro:Action ;
+    rdfs:label "Release event"@en ;
+    rdfs:comment "An action in which a robot releases a physical object."@en .
+
+iro:LocationAssertion
+    a owl:Class ;
+    rdfs:subClassOf iro:Entity ;
+    rdfs:label "Location assertion"@en ;
+    rdfs:comment "A time-qualified record that an entity is at a place during an interval."@en .
+
+iro:RobotLocation
+    a owl:Class ;
+    rdfs:subClassOf
+        iro:LocationAssertion ,
+        [ a owl:Restriction ;
+          owl:onProperty iro:locationOfEntity ;
+          owl:someValuesFrom iro:Robot ] ;
+    rdfs:label "Robot location"@en ;
+    rdfs:comment "A location assertion that describes a robot. OWL requires a robot as the described entity; later SHACL validation will require that this value is explicitly present in the data graph."@en .
+
+iro:HoldingEpisode
+    a owl:Class ;
+    rdfs:subClassOf iro:Entity ;
+    rdfs:label "Holding episode"@en ;
+    rdfs:comment "A record that a robot holds a physical object during an interval."@en .
+
+iro:AvailabilityEpisode
+    a owl:Class ;
+    rdfs:subClassOf iro:Entity ;
+    rdfs:label "Availability episode"@en ;
+    rdfs:comment "A record that a physical object is available at a place during an interval."@en .
+
+iro:hasLocationAssertion
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Entity ;
+    rdfs:range iro:LocationAssertion ;
+    owl:inverseOf iro:locationOfEntity ;
+    rdfs:label "has location assertion"@en ;
+    rdfs:comment "Relates an entity to a time-qualified assertion of its location."@en .
+
+iro:locationOfEntity
+    a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain iro:LocationAssertion ;
+    rdfs:range iro:Entity ;
+    rdfs:label "location of entity"@en ;
+    rdfs:comment "Identifies the entity whose location is described; at most one entity is described by each assertion."@en .
+
+iro:atPlace
+    a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain iro:LocationAssertion ;
+    rdfs:range iro:Place ;
+    rdfs:label "at place"@en ;
+    rdfs:comment "Identifies the place in a location assertion; at most one place is specified per assertion."@en .
+
+iro:validDuring
+    a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain iro:LocationAssertion ;
+    rdfs:range iro:Interval ;
+    rdfs:label "valid during"@en ;
+    rdfs:comment "Identifies the interval covered by a location assertion; at most one interval is specified per assertion."@en .
+
+iro:pickedObject
+    a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain iro:PickEvent ;
+    rdfs:range iro:PhysicalObject ;
+    rdfs:label "picked object"@en ;
+    rdfs:comment "Identifies the physical object picked by a pick event; at most one object is specified per event."@en .
+
+iro:releasedObject
+    a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain iro:ReleaseEvent ;
+    rdfs:range iro:PhysicalObject ;
+    rdfs:label "released object"@en ;
+    rdfs:comment "Identifies the physical object released by a release event; at most one object is specified per event."@en .
+
+iro:hasHoldingEpisode
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Robot ;
+    rdfs:range iro:HoldingEpisode ;
+    owl:inverseOf iro:heldByRobot ;
+    rdfs:label "has holding episode"@en ;
+    rdfs:comment "Relates a robot to an episode during which it holds an object."@en .
+
+iro:heldByRobot
+    a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain iro:HoldingEpisode ;
+    rdfs:range iro:Robot ;
+    rdfs:label "held by robot"@en ;
+    rdfs:comment "Identifies the robot holding the object during an episode; at most one robot is specified per episode."@en .
+
+iro:heldObject
+    a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain iro:HoldingEpisode ;
+    rdfs:range iro:PhysicalObject ;
+    owl:inverseOf iro:hasHoldingEpisodeFor ;
+    rdfs:label "held object"@en ;
+    rdfs:comment "Identifies the physical object held during an episode; at most one object is specified per episode."@en .
+
+iro:hasHoldingEpisodeFor
+    a owl:ObjectProperty ;
+    rdfs:domain iro:PhysicalObject ;
+    rdfs:range iro:HoldingEpisode ;
+    rdfs:label "has holding episode for"@en ;
+    rdfs:comment "Relates a physical object to an episode during which it is held; inverse of heldObject."@en .
+
+iro:holdingDuring
+    a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain iro:HoldingEpisode ;
+    rdfs:range iro:Interval ;
+    rdfs:label "holding during"@en ;
+    rdfs:comment "Identifies the interval during which a holding episode applies; at most one interval is specified per episode."@en .
+
+iro:hasAvailabilityEpisode
+    a owl:ObjectProperty ;
+    rdfs:domain iro:PhysicalObject ;
+    rdfs:range iro:AvailabilityEpisode ;
+    owl:inverseOf iro:availabilityOfObject ;
+    rdfs:label "has availability episode"@en ;
+    rdfs:comment "Relates a physical object to an episode during which it is available."@en .
+
+iro:availabilityOfObject
+    a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain iro:AvailabilityEpisode ;
+    rdfs:range iro:PhysicalObject ;
+    rdfs:label "availability of object"@en ;
+    rdfs:comment "Identifies the physical object available during an episode; at most one object is specified per episode."@en .
+
+iro:availableAt
+    a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain iro:AvailabilityEpisode ;
+    rdfs:range iro:Place ;
+    rdfs:label "available at"@en ;
+    rdfs:comment "Identifies the place where an object is available during an episode; at most one place is specified per episode."@en .
+
+iro:availableDuring
+    a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain iro:AvailabilityEpisode ;
+    rdfs:range iro:Interval ;
+    rdfs:label "available during"@en ;
+    rdfs:comment "Identifies the interval during which an object is available; at most one interval is specified per episode."@en .

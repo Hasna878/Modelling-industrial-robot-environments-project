@@ -1,0 +1,131 @@
+@prefix iro:  <https://example.org/industrial-robot-ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/industrial-robot-ontology/itineraries>
+    a owl:Ontology ;
+    rdfs:label "Industrial Robot Ontology — Itineraries"@en ;
+    rdfs:comment "Itineraries and their ordered, spatially and temporally qualified steps. Sequence integrity, movement compatibility, and route-overlap checks are handled by later SHACL and Python validation."@en ;
+    owl:versionInfo "0.1.0" ;
+    owl:imports
+        <https://example.org/industrial-robot-ontology/core> ,
+        <https://example.org/industrial-robot-ontology/time> ,
+        <https://example.org/industrial-robot-ontology/space> ,
+        <https://example.org/industrial-robot-ontology/events> .
+
+iro:Itinerary
+    a owl:Class ;
+    rdfs:subClassOf iro:Entity ;
+    rdfs:label "Itinerary"@en ;
+    rdfs:comment "An ordered route composed of itinerary steps and optionally associated with an agent, a movement event, or actions along the route. Exactly one first and terminal step, acyclicity, reachability of all steps, temporal coherence, movement compatibility, and overlap detection are intended for later SHACL and Python validation."@en .
+
+iro:ItineraryStep
+    a owl:Class ;
+    rdfs:subClassOf iro:Entity ;
+    rdfs:label "Itinerary step"@en ;
+    rdfs:comment "A step in an itinerary, associated with a place, a temporal interval, and optionally a route segment. Membership, sequence continuity, acyclicity, reachability, and temporal ordering are intended for later SHACL and Python validation."@en .
+
+iro:hasStep
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Itinerary ;
+    rdfs:range iro:ItineraryStep ;
+    owl:inverseOf iro:stepOf ;
+    rdfs:label "has step"@en ;
+    rdfs:comment "Relates an itinerary to one of its steps; inverse of stepOf."@en .
+
+iro:stepOf
+    a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain iro:ItineraryStep ;
+    rdfs:range iro:Itinerary ;
+    rdfs:label "step of"@en ;
+    rdfs:comment "Identifies the itinerary to which a step belongs; at most one itinerary is specified per step. Validation will require every step to belong to exactly one itinerary."@en .
+
+iro:nextStep
+    a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain iro:ItineraryStep ;
+    rdfs:range iro:ItineraryStep ;
+    owl:inverseOf iro:previousStep ;
+    rdfs:label "next step"@en ;
+    rdfs:comment "Relates an itinerary step to its immediate successor; at most one successor is specified. It is not transitive. Cycle and route-continuity checks are handled by later SHACL and Python validation."@en .
+
+iro:previousStep
+    a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain iro:ItineraryStep ;
+    rdfs:range iro:ItineraryStep ;
+    rdfs:label "previous step"@en ;
+    rdfs:comment "Relates an itinerary step to its immediate predecessor; at most one predecessor is specified. It is the inverse of nextStep."@en .
+
+iro:stepAtPlace
+    a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain iro:ItineraryStep ;
+    rdfs:range iro:Place ;
+    rdfs:label "step at place"@en ;
+    rdfs:comment "Identifies the place visited or traversed during an itinerary step; at most one place is specified per step."@en .
+
+iro:stepDuring
+    a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain iro:ItineraryStep ;
+    rdfs:range iro:Interval ;
+    rdfs:label "step during"@en ;
+    rdfs:comment "Identifies the temporal interval associated with an itinerary step; at most one interval is specified per step. Coherent temporal ordering is checked later."@en .
+
+iro:stepHasSegment
+    a owl:ObjectProperty ;
+    rdfs:domain iro:ItineraryStep ;
+    rdfs:range iro:RouteSegment ;
+    owl:inverseOf iro:segmentOfStep ;
+    rdfs:label "step has segment"@en ;
+    rdfs:comment "Associates an itinerary step with a route segment for spatial comparison; inverse of segmentOfStep."@en .
+
+iro:segmentOfStep
+    a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain iro:RouteSegment ;
+    rdfs:range iro:ItineraryStep ;
+    rdfs:label "segment of step"@en ;
+    rdfs:comment "Identifies the itinerary step associated with a route segment; at most one step is specified per segment."@en .
+
+iro:followedBy
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Itinerary ;
+    rdfs:range iro:Agent ;
+    owl:inverseOf iro:followsItinerary ;
+    rdfs:label "followed by"@en ;
+    rdfs:comment "Relates an itinerary to an agent that follows it; inverse of followsItinerary."@en .
+
+iro:followsItinerary
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Agent ;
+    rdfs:range iro:Itinerary ;
+    rdfs:label "follows itinerary"@en ;
+    rdfs:comment "Relates an agent to an itinerary it follows; inverse of followedBy."@en .
+
+iro:forMove
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Itinerary ;
+    rdfs:range iro:MoveEvent ;
+    owl:inverseOf iro:hasItinerary ;
+    rdfs:label "for move"@en ;
+    rdfs:comment "Relates an itinerary to the movement event it describes; compatibility between the itinerary and movement event is checked later."@en .
+
+iro:hasItinerary
+    a owl:ObjectProperty ;
+    rdfs:domain iro:MoveEvent ;
+    rdfs:range iro:Itinerary ;
+    rdfs:label "has itinerary"@en ;
+    rdfs:comment "Relates a movement event to an itinerary describing it; inverse of forMove."@en .
+
+iro:hasAction
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Itinerary ;
+    rdfs:range iro:Action ;
+    owl:inverseOf iro:alongItinerary ;
+    rdfs:label "has action"@en ;
+    rdfs:comment "Relates an itinerary to an action performed along the route; inverse of alongItinerary."@en .
+
+iro:alongItinerary
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Action ;
+    rdfs:range iro:Itinerary ;
+    rdfs:label "along itinerary"@en ;
+    rdfs:comment "Relates an action to the itinerary along which it occurs; inverse of hasAction."@en .

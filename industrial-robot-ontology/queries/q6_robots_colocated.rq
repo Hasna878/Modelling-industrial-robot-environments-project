@@ -1,0 +1,18 @@
+PREFIX iro: <https://example.org/industrial-robot-ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+
+SELECT DISTINCT ?robotA ?robotB ?place ?startA ?endA ?startB ?endB
+WHERE {
+  ?robotA a iro:Robot ; iro:hasLocationAssertion ?locA .
+  ?robotB a iro:Robot ; iro:hasLocationAssertion ?locB .
+  FILTER (STR(?robotA) < STR(?robotB))
+  ?locA a iro:RobotLocation ; iro:atPlace ?place ; iro:validDuring ?intA .
+  ?locB a iro:RobotLocation ; iro:atPlace ?place ; iro:validDuring ?intB .
+  ?intA iro:hasBeginning/time:inXSDDateTimeStamp ?startA ;
+        iro:hasEnd/time:inXSDDateTimeStamp ?endA .
+  ?intB iro:hasBeginning/time:inXSDDateTimeStamp ?startB ;
+        iro:hasEnd/time:inXSDDateTimeStamp ?endB .
+  FILTER (xsd:dateTime(STR(?startA)) < xsd:dateTime(STR(?endB)) &&
+          xsd:dateTime(STR(?startB)) < xsd:dateTime(STR(?endA)))
+}
+ORDER BY ?robotA ?robotB ?place

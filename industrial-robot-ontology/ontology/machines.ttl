@@ -1,0 +1,118 @@
+@prefix iro:  <https://example.org/industrial-robot-ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/industrial-robot-ontology/machines>
+    a owl:Ontology ;
+    rdfs:label "Industrial Robot Ontology — Machines"@en ;
+    rdfs:comment "Machines, systems, tools, connection points, physical connections, and system functions."@en ;
+    owl:versionInfo "0.1.0" ;
+    owl:imports
+        <https://example.org/industrial-robot-ontology/core> ,
+        <https://example.org/industrial-robot-ontology/functions> .
+
+iro:System
+    a owl:Class ;
+    rdfs:subClassOf iro:PhysicalObject ;
+    rdfs:label "System"@en ;
+    rdfs:comment "A physical system that may have connection points and functions."@en .
+
+iro:Machine
+    a owl:Class ;
+    rdfs:subClassOf iro:System ;
+    rdfs:label "Machine"@en ;
+    rdfs:comment "A system used as a machine in an industrial environment."@en .
+
+iro:Tool
+    a owl:Class ;
+    rdfs:subClassOf iro:System ;
+    rdfs:label "Tool"@en ;
+    rdfs:comment "A physical system used as a tool and potentially available at a place."@en .
+
+iro:ConnectionPoint
+    a owl:Class ;
+    rdfs:subClassOf iro:Entity ;
+    rdfs:label "Connection point"@en ;
+    rdfs:comment "A point on a system, such as a slot, port, plug hole, input, or output, through which a connection can be made."@en .
+
+iro:Connection
+    a owl:Class ;
+    rdfs:subClassOf iro:PhysicalObject ;
+    rdfs:label "Connection"@en ;
+    rdfs:comment "A physical link, such as a cable, clip, screw, or wire, that connects system connection points."@en .
+
+iro:hasConnectionPoint
+    a owl:ObjectProperty ;
+    rdfs:domain iro:System ;
+    rdfs:range iro:ConnectionPoint ;
+    owl:inverseOf iro:connectionPointOf ;
+    rdfs:label "has connection point"@en ;
+    rdfs:comment "Relates a system to one of its connection points."@en .
+
+iro:connectionPointOf
+    a owl:ObjectProperty ;
+    rdfs:domain iro:ConnectionPoint ;
+    rdfs:range iro:System ;
+    rdfs:label "connection point of"@en ;
+    rdfs:comment "Identifies the system to which a connection point belongs; inverse of hasConnectionPoint."@en .
+
+iro:hasInput
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf iro:hasConnectionPoint ;
+    rdfs:domain iro:Machine ;
+    rdfs:range iro:ConnectionPoint ;
+    rdfs:label "has input"@en ;
+    rdfs:comment "Relates a machine to its input connection point; a machine input is also a connection point of that machine."@en .
+
+iro:hasOutput
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf iro:hasConnectionPoint ;
+    rdfs:domain iro:Machine ;
+    rdfs:range iro:ConnectionPoint ;
+    rdfs:label "has output"@en ;
+    rdfs:comment "Relates a machine to its output connection point; a machine output is also a connection point of that machine."@en .
+
+iro:connectionPointA
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Connection ;
+    rdfs:range iro:ConnectionPoint ;
+    rdfs:label "connection point A"@en ;
+    rdfs:comment "Relates a physical connection to one endpoint connection point; endpoint ordering is arbitrary."@en .
+
+iro:connectionPointB
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Connection ;
+    rdfs:range iro:ConnectionPoint ;
+    rdfs:label "connection point B"@en ;
+    rdfs:comment "Relates a physical connection to its other endpoint connection point; endpoint ordering is arbitrary."@en .
+
+iro:directlyDownstreamOf
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Machine ;
+    rdfs:range iro:Machine ;
+    owl:inverseOf iro:hasDirectUpstream ;
+    rdfs:label "directly downstream of"@en ;
+    rdfs:comment "Relates a machine to the machine immediately upstream of it in a production line."@en .
+
+iro:hasDirectUpstream
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Machine ;
+    rdfs:range iro:Machine ;
+    rdfs:label "has direct upstream"@en ;
+    rdfs:comment "Relates a machine to the machine immediately downstream of it; inverse of directlyDownstreamOf."@en .
+
+iro:hasFunction
+    a owl:ObjectProperty ;
+    rdfs:domain iro:System ;
+    rdfs:range iro:Function ;
+    owl:inverseOf iro:functionOf ;
+    rdfs:label "has function"@en ;
+    rdfs:comment "Relates a system to a capability that it possesses."@en .
+
+iro:functionOf
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Function ;
+    rdfs:range iro:System ;
+    rdfs:label "function of"@en ;
+    rdfs:comment "Identifies a system that possesses this function; inverse of hasFunction."@en .

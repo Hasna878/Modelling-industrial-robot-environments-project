@@ -1,0 +1,978 @@
+@prefix iro: <https://example.org/industrial-robot-ontology#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+iro:allenequalsIntervalA a iro:Interval ;
+    iro:equalsInterval iro:allenequalsIntervalB ;
+    iro:hasBeginning iro:allenequalsIntervalABegin ;
+    iro:hasEnd iro:allenequalsIntervalAEnd .
+
+iro:powerCable a iro:Connection,
+        iro:Entity,
+        iro:PhysicalObject ;
+    iro:connectionPointA iro:feederOutput ;
+    iro:connectionPointB iro:assemblerInput .
+
+iro:rcc8DCA a iro:Entity,
+        iro:SpatialRegion ;
+    iro:DC iro:rcc8DCB .
+
+iro:rcc8ECA a iro:Entity,
+        iro:SpatialRegion ;
+    iro:EC iro:rcc8ECB .
+
+iro:rcc8EQA a iro:Entity,
+        iro:SpatialRegion ;
+    iro:EQ iro:rcc8EQB .
+
+iro:rcc8POA a iro:Entity,
+        iro:SpatialRegion ;
+    iro:PO iro:rcc8POB .
+
+iro:allenafterA a iro:Interval ;
+    iro:after iro:allenafterB ;
+    iro:hasBeginning iro:allenafterABegin ;
+    iro:hasEnd iro:allenafterAEnd .
+
+iro:allenafterABegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:25:00Z"^^xsd:dateTimeStamp .
+
+iro:allenafterAEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:29:00Z"^^xsd:dateTimeStamp .
+
+iro:allenafterB a iro:Interval ;
+    iro:before iro:allenafterA ;
+    iro:hasBeginning iro:allenafterBBegin ;
+    iro:hasEnd iro:allenafterBEnd .
+
+iro:allenafterBBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:20:00Z"^^xsd:dateTimeStamp .
+
+iro:allenafterBEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:24:00Z"^^xsd:dateTimeStamp .
+
+iro:allenbeforeA a iro:Interval ;
+    iro:before iro:allenbeforeB ;
+    iro:hasBeginning iro:allenbeforeABegin ;
+    iro:hasEnd iro:allenbeforeAEnd .
+
+iro:allenbeforeABegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:20:00Z"^^xsd:dateTimeStamp .
+
+iro:allenbeforeAEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:24:00Z"^^xsd:dateTimeStamp .
+
+iro:allenbeforeB a iro:Interval ;
+    iro:after iro:allenbeforeA ;
+    iro:hasBeginning iro:allenbeforeBBegin ;
+    iro:hasEnd iro:allenbeforeBEnd .
+
+iro:allenbeforeBBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:25:00Z"^^xsd:dateTimeStamp .
+
+iro:allenbeforeBEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:29:00Z"^^xsd:dateTimeStamp .
+
+iro:allencontainsA a iro:Interval ;
+    iro:contains iro:allencontainsB ;
+    iro:hasBeginning iro:allencontainsABegin ;
+    iro:hasEnd iro:allencontainsAEnd .
+
+iro:allencontainsABegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:20:00Z"^^xsd:dateTimeStamp .
+
+iro:allencontainsAEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:29:00Z"^^xsd:dateTimeStamp .
+
+iro:allencontainsB a iro:Interval ;
+    iro:during iro:allencontainsA ;
+    iro:hasBeginning iro:allencontainsBBegin ;
+    iro:hasEnd iro:allencontainsBEnd .
+
+iro:allencontainsBBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:22:00Z"^^xsd:dateTimeStamp .
+
+iro:allencontainsBEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:27:00Z"^^xsd:dateTimeStamp .
+
+iro:allenduringA a iro:Interval ;
+    iro:during iro:allenduringB ;
+    iro:hasBeginning iro:allenduringABegin ;
+    iro:hasEnd iro:allenduringAEnd .
+
+iro:allenduringABegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:22:00Z"^^xsd:dateTimeStamp .
+
+iro:allenduringAEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:27:00Z"^^xsd:dateTimeStamp .
+
+iro:allenduringB a iro:Interval ;
+    iro:contains iro:allenduringA ;
+    iro:hasBeginning iro:allenduringBBegin ;
+    iro:hasEnd iro:allenduringBEnd .
+
+iro:allenduringBBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:20:00Z"^^xsd:dateTimeStamp .
+
+iro:allenduringBEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:29:00Z"^^xsd:dateTimeStamp .
+
+iro:allenequalsIntervalABegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:20:00Z"^^xsd:dateTimeStamp .
+
+iro:allenequalsIntervalAEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:29:00Z"^^xsd:dateTimeStamp .
+
+iro:allenequalsIntervalB a iro:Interval ;
+    iro:hasBeginning iro:allenequalsIntervalBBegin ;
+    iro:hasEnd iro:allenequalsIntervalBEnd .
+
+iro:allenequalsIntervalBBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:20:00Z"^^xsd:dateTimeStamp .
+
+iro:allenequalsIntervalBEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:29:00Z"^^xsd:dateTimeStamp .
+
+iro:allenfinishedByA a iro:Interval ;
+    iro:finishedBy iro:allenfinishedByB ;
+    iro:hasBeginning iro:allenfinishedByABegin ;
+    iro:hasEnd iro:allenfinishedByAEnd .
+
+iro:allenfinishedByABegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:20:00Z"^^xsd:dateTimeStamp .
+
+iro:allenfinishedByAEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:29:00Z"^^xsd:dateTimeStamp .
+
+iro:allenfinishedByB a iro:Interval ;
+    iro:finishes iro:allenfinishedByA ;
+    iro:hasBeginning iro:allenfinishedByBBegin ;
+    iro:hasEnd iro:allenfinishedByBEnd .
+
+iro:allenfinishedByBBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:25:00Z"^^xsd:dateTimeStamp .
+
+iro:allenfinishedByBEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:29:00Z"^^xsd:dateTimeStamp .
+
+iro:allenfinishesA a iro:Interval ;
+    iro:finishes iro:allenfinishesB ;
+    iro:hasBeginning iro:allenfinishesABegin ;
+    iro:hasEnd iro:allenfinishesAEnd .
+
+iro:allenfinishesABegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:25:00Z"^^xsd:dateTimeStamp .
+
+iro:allenfinishesAEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:29:00Z"^^xsd:dateTimeStamp .
+
+iro:allenfinishesB a iro:Interval ;
+    iro:finishedBy iro:allenfinishesA ;
+    iro:hasBeginning iro:allenfinishesBBegin ;
+    iro:hasEnd iro:allenfinishesBEnd .
+
+iro:allenfinishesBBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:20:00Z"^^xsd:dateTimeStamp .
+
+iro:allenfinishesBEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:29:00Z"^^xsd:dateTimeStamp .
+
+iro:allenmeetsA a iro:Interval ;
+    iro:hasBeginning iro:allenmeetsABegin ;
+    iro:hasEnd iro:allenmeetsAEnd ;
+    iro:meets iro:allenmeetsB .
+
+iro:allenmeetsABegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:20:00Z"^^xsd:dateTimeStamp .
+
+iro:allenmeetsAEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:24:00Z"^^xsd:dateTimeStamp .
+
+iro:allenmeetsB a iro:Interval ;
+    iro:hasBeginning iro:allenmeetsBBegin ;
+    iro:hasEnd iro:allenmeetsBEnd ;
+    iro:metBy iro:allenmeetsA .
+
+iro:allenmeetsBBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:24:00Z"^^xsd:dateTimeStamp .
+
+iro:allenmeetsBEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:29:00Z"^^xsd:dateTimeStamp .
+
+iro:allenmetByA a iro:Interval ;
+    iro:hasBeginning iro:allenmetByABegin ;
+    iro:hasEnd iro:allenmetByAEnd ;
+    iro:metBy iro:allenmetByB .
+
+iro:allenmetByABegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:24:00Z"^^xsd:dateTimeStamp .
+
+iro:allenmetByAEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:29:00Z"^^xsd:dateTimeStamp .
+
+iro:allenmetByB a iro:Interval ;
+    iro:hasBeginning iro:allenmetByBBegin ;
+    iro:hasEnd iro:allenmetByBEnd ;
+    iro:meets iro:allenmetByA .
+
+iro:allenmetByBBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:20:00Z"^^xsd:dateTimeStamp .
+
+iro:allenmetByBEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:24:00Z"^^xsd:dateTimeStamp .
+
+iro:allenoverlappedByA a iro:Interval ;
+    iro:hasBeginning iro:allenoverlappedByABegin ;
+    iro:hasEnd iro:allenoverlappedByAEnd ;
+    iro:overlappedBy iro:allenoverlappedByB .
+
+iro:allenoverlappedByABegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:24:00Z"^^xsd:dateTimeStamp .
+
+iro:allenoverlappedByAEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:29:00Z"^^xsd:dateTimeStamp .
+
+iro:allenoverlappedByB a iro:Interval ;
+    iro:hasBeginning iro:allenoverlappedByBBegin ;
+    iro:hasEnd iro:allenoverlappedByBEnd ;
+    iro:overlaps iro:allenoverlappedByA .
+
+iro:allenoverlappedByBBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:20:00Z"^^xsd:dateTimeStamp .
+
+iro:allenoverlappedByBEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:26:00Z"^^xsd:dateTimeStamp .
+
+iro:allenoverlapsA a iro:Interval ;
+    iro:hasBeginning iro:allenoverlapsABegin ;
+    iro:hasEnd iro:allenoverlapsAEnd ;
+    iro:overlaps iro:allenoverlapsB .
+
+iro:allenoverlapsABegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:20:00Z"^^xsd:dateTimeStamp .
+
+iro:allenoverlapsAEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:26:00Z"^^xsd:dateTimeStamp .
+
+iro:allenoverlapsB a iro:Interval ;
+    iro:hasBeginning iro:allenoverlapsBBegin ;
+    iro:hasEnd iro:allenoverlapsBEnd ;
+    iro:overlappedBy iro:allenoverlapsA .
+
+iro:allenoverlapsBBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:24:00Z"^^xsd:dateTimeStamp .
+
+iro:allenoverlapsBEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:29:00Z"^^xsd:dateTimeStamp .
+
+iro:allenstartedByA a iro:Interval ;
+    iro:hasBeginning iro:allenstartedByABegin ;
+    iro:hasEnd iro:allenstartedByAEnd ;
+    iro:startedBy iro:allenstartedByB .
+
+iro:allenstartedByABegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:20:00Z"^^xsd:dateTimeStamp .
+
+iro:allenstartedByAEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:29:00Z"^^xsd:dateTimeStamp .
+
+iro:allenstartedByB a iro:Interval ;
+    iro:hasBeginning iro:allenstartedByBBegin ;
+    iro:hasEnd iro:allenstartedByBEnd ;
+    iro:starts iro:allenstartedByA .
+
+iro:allenstartedByBBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:20:00Z"^^xsd:dateTimeStamp .
+
+iro:allenstartedByBEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:24:00Z"^^xsd:dateTimeStamp .
+
+iro:allenstartsA a iro:Interval ;
+    iro:hasBeginning iro:allenstartsABegin ;
+    iro:hasEnd iro:allenstartsAEnd ;
+    iro:starts iro:allenstartsB .
+
+iro:allenstartsABegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:20:00Z"^^xsd:dateTimeStamp .
+
+iro:allenstartsAEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:24:00Z"^^xsd:dateTimeStamp .
+
+iro:allenstartsB a iro:Interval ;
+    iro:hasBeginning iro:allenstartsBBegin ;
+    iro:hasEnd iro:allenstartsBEnd ;
+    iro:startedBy iro:allenstartsA .
+
+iro:allenstartsBBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:20:00Z"^^xsd:dateTimeStamp .
+
+iro:allenstartsBEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:29:00Z"^^xsd:dateTimeStamp .
+
+iro:boxAtWarehouse a iro:Entity,
+        iro:LocationAssertion ;
+    iro:atPlace iro:warehouse ;
+    iro:locationOfEntity iro:workpieceBox ;
+    iro:validDuring iro:boxAtWarehouseInterval .
+
+iro:boxAtWarehouseInterval a iro:Interval ;
+    iro:hasBeginning iro:boxAtWarehouseIntervalBegin ;
+    iro:hasEnd iro:boxAtWarehouseIntervalEnd .
+
+iro:boxAtWarehouseIntervalBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T08:00:00Z"^^xsd:dateTimeStamp .
+
+iro:boxAtWarehouseIntervalEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:00:00Z"^^xsd:dateTimeStamp .
+
+iro:boxAvailabilityInterval a iro:Interval ;
+    iro:hasBeginning iro:boxAvailabilityIntervalBegin ;
+    iro:hasEnd iro:boxAvailabilityIntervalEnd .
+
+iro:boxAvailabilityIntervalBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T08:00:00Z"^^xsd:dateTimeStamp .
+
+iro:boxAvailabilityIntervalEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:00:00Z"^^xsd:dateTimeStamp .
+
+iro:boxAvailableAfterRelease a iro:AvailabilityEpisode,
+        iro:Entity ;
+    iro:availabilityOfObject iro:workpieceBox ;
+    iro:availableAt iro:packagingCell ;
+    iro:availableDuring iro:postReleaseAvailabilityInterval .
+
+iro:boxAvailableBeforePick a iro:AvailabilityEpisode,
+        iro:Entity ;
+    iro:availabilityOfObject iro:workpieceBox ;
+    iro:availableAt iro:warehouse ;
+    iro:availableDuring iro:boxAvailabilityInterval .
+
+iro:clampAvailabilityInterval a iro:Interval ;
+    iro:hasBeginning iro:clampAvailabilityIntervalBegin ;
+    iro:hasEnd iro:clampAvailabilityIntervalEnd .
+
+iro:clampAvailabilityIntervalBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T08:00:00Z"^^xsd:dateTimeStamp .
+
+iro:clampAvailabilityIntervalEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:00:00Z"^^xsd:dateTimeStamp .
+
+iro:clampAvailable a iro:AvailabilityEpisode,
+        iro:Entity ;
+    iro:availabilityOfObject iro:clampTool ;
+    iro:availableAt iro:warehouse ;
+    iro:availableDuring iro:clampAvailabilityInterval .
+
+iro:holdingInterval a iro:Interval ;
+    iro:hasBeginning iro:holdingIntervalBegin ;
+    iro:hasEnd iro:holdingIntervalEnd .
+
+iro:holdingIntervalBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:00:00Z"^^xsd:dateTimeStamp .
+
+iro:holdingIntervalEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:06:00Z"^^xsd:dateTimeStamp .
+
+iro:inspectionAction a iro:Action,
+        iro:Entity,
+        iro:Event ;
+    iro:atTimepoint iro:inspectionActionPoint ;
+    iro:hasActor iro:robotA ;
+    iro:occursAt iro:warehouse .
+
+iro:inspectionActionPoint a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T09:58:00Z"^^xsd:dateTimeStamp .
+
+iro:inspectionEvent a iro:Entity,
+        iro:Event ;
+    iro:atTimepoint iro:inspectionPoint ;
+    iro:duringInterval iro:inspectionInterval ;
+    iro:hasParticipant iro:robotA ;
+    iro:occursAt iro:warehouse .
+
+iro:inspectionIntervalBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T09:54:00Z"^^xsd:dateTimeStamp .
+
+iro:inspectionIntervalEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T09:57:00Z"^^xsd:dateTimeStamp .
+
+iro:inspectionPoint a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T09:57:00Z"^^xsd:dateTimeStamp .
+
+iro:moveAIntervalBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:00:00Z"^^xsd:dateTimeStamp .
+
+iro:moveAIntervalEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:06:00Z"^^xsd:dateTimeStamp .
+
+iro:moveBInterval a iro:Interval ;
+    iro:hasBeginning iro:moveBIntervalBegin ;
+    iro:hasEnd iro:moveBIntervalEnd .
+
+iro:moveBIntervalBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:01:00Z"^^xsd:dateTimeStamp .
+
+iro:moveBIntervalEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:05:00Z"^^xsd:dateTimeStamp .
+
+iro:pickTime a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:00:00Z"^^xsd:dateTimeStamp .
+
+iro:plantRegion a iro:Entity,
+        iro:SpatialRegion ;
+    iro:regionOfPlace iro:plant .
+
+iro:postReleaseAvailabilityInterval a iro:Interval ;
+    iro:hasBeginning iro:postReleaseAvailabilityIntervalBegin ;
+    iro:hasEnd iro:postReleaseAvailabilityIntervalEnd .
+
+iro:postReleaseAvailabilityIntervalBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:06:00Z"^^xsd:dateTimeStamp .
+
+iro:postReleaseAvailabilityIntervalEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:00:00Z"^^xsd:dateTimeStamp .
+
+iro:rcc8DCB a iro:Entity,
+        iro:SpatialRegion .
+
+iro:rcc8ECB a iro:Entity,
+        iro:SpatialRegion .
+
+iro:rcc8EQB a iro:Entity,
+        iro:SpatialRegion .
+
+iro:rcc8NTPPA a iro:Entity,
+        iro:SpatialRegion ;
+    iro:NTPP iro:rcc8NTPPB .
+
+iro:rcc8NTPPB a iro:Entity,
+        iro:SpatialRegion ;
+    iro:NTPPi iro:rcc8NTPPA .
+
+iro:rcc8NTPPiA a iro:Entity,
+        iro:SpatialRegion ;
+    iro:NTPPi iro:rcc8NTPPiB .
+
+iro:rcc8NTPPiB a iro:Entity,
+        iro:SpatialRegion ;
+    iro:NTPP iro:rcc8NTPPiA .
+
+iro:rcc8POB a iro:Entity,
+        iro:SpatialRegion .
+
+iro:rcc8TPPA a iro:Entity,
+        iro:SpatialRegion ;
+    iro:TPP iro:rcc8TPPB .
+
+iro:rcc8TPPB a iro:Entity,
+        iro:SpatialRegion ;
+    iro:TPPi iro:rcc8TPPA .
+
+iro:rcc8TPPiA a iro:Entity,
+        iro:SpatialRegion ;
+    iro:TPPi iro:rcc8TPPiB .
+
+iro:rcc8TPPiB a iro:Entity,
+        iro:SpatialRegion ;
+    iro:TPP iro:rcc8TPPiA .
+
+iro:releaseEventInterval a iro:Interval ;
+    iro:hasBeginning iro:releaseEventIntervalBegin ;
+    iro:hasEnd iro:releaseEventIntervalEnd .
+
+iro:releaseEventIntervalBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:06:00Z"^^xsd:dateTimeStamp .
+
+iro:releaseEventIntervalEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:07:00Z"^^xsd:dateTimeStamp .
+
+iro:releaseTime a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:06:00Z"^^xsd:dateTimeStamp .
+
+iro:robotAAtPackaging a iro:Entity,
+        iro:LocationAssertion,
+        iro:RobotLocation ;
+    iro:atPlace iro:packagingCell ;
+    iro:locationOfEntity iro:robotA ;
+    iro:validDuring iro:robotAAtPackagingInterval .
+
+iro:robotAAtPackagingInterval a iro:Interval ;
+    iro:hasBeginning iro:robotAAtPackagingIntervalBegin ;
+    iro:hasEnd iro:robotAAtPackagingIntervalEnd .
+
+iro:robotAAtPackagingIntervalBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:06:00Z"^^xsd:dateTimeStamp .
+
+iro:robotAAtPackagingIntervalEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:00:00Z"^^xsd:dateTimeStamp .
+
+iro:robotAAtSharedCorridor a iro:Entity,
+        iro:LocationAssertion,
+        iro:RobotLocation ;
+    iro:atPlace iro:sharedCorridor ;
+    iro:locationOfEntity iro:robotA ;
+    iro:validDuring iro:robotAAtSharedCorridorInterval .
+
+iro:robotAAtSharedCorridorInterval a iro:Interval ;
+    iro:hasBeginning iro:robotAAtSharedCorridorIntervalBegin ;
+    iro:hasEnd iro:robotAAtSharedCorridorIntervalEnd .
+
+iro:robotAAtSharedCorridorIntervalBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:02:00Z"^^xsd:dateTimeStamp .
+
+iro:robotAAtSharedCorridorIntervalEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:04:00Z"^^xsd:dateTimeStamp .
+
+iro:robotAAtWarehouse a iro:Entity,
+        iro:LocationAssertion,
+        iro:RobotLocation ;
+    iro:atPlace iro:warehouse ;
+    iro:locationOfEntity iro:robotA ;
+    iro:validDuring iro:robotAAtWarehouseInterval .
+
+iro:robotAAtWarehouseInterval a iro:Interval ;
+    iro:hasBeginning iro:robotAAtWarehouseIntervalBegin ;
+    iro:hasEnd iro:robotAAtWarehouseIntervalEnd .
+
+iro:robotAAtWarehouseIntervalBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T08:00:00Z"^^xsd:dateTimeStamp .
+
+iro:robotAAtWarehouseIntervalEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:01:00Z"^^xsd:dateTimeStamp .
+
+iro:robotBAtLoading a iro:Entity,
+        iro:LocationAssertion,
+        iro:RobotLocation ;
+    iro:atPlace iro:loadingBay ;
+    iro:locationOfEntity iro:robotB ;
+    iro:validDuring iro:robotBAtLoadingInterval .
+
+iro:robotBAtLoadingInterval a iro:Interval ;
+    iro:hasBeginning iro:robotBAtLoadingIntervalBegin ;
+    iro:hasEnd iro:robotBAtLoadingIntervalEnd .
+
+iro:robotBAtLoadingIntervalBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:00:00Z"^^xsd:dateTimeStamp .
+
+iro:robotBAtLoadingIntervalEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:02:00Z"^^xsd:dateTimeStamp .
+
+iro:robotBAtSharedCorridor a iro:Entity,
+        iro:LocationAssertion,
+        iro:RobotLocation ;
+    iro:atPlace iro:sharedCorridor ;
+    iro:locationOfEntity iro:robotB ;
+    iro:validDuring iro:robotBAtSharedCorridorInterval .
+
+iro:robotBAtSharedCorridorInterval a iro:Interval ;
+    iro:hasBeginning iro:robotBAtSharedCorridorIntervalBegin ;
+    iro:hasEnd iro:robotBAtSharedCorridorIntervalEnd .
+
+iro:robotBAtSharedCorridorIntervalBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:02:00Z"^^xsd:dateTimeStamp .
+
+iro:robotBAtSharedCorridorIntervalEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:04:00Z"^^xsd:dateTimeStamp .
+
+iro:robotBAtStaging a iro:Entity,
+        iro:LocationAssertion,
+        iro:RobotLocation ;
+    iro:atPlace iro:stagingArea ;
+    iro:locationOfEntity iro:robotB ;
+    iro:validDuring iro:robotBAtStagingInterval .
+
+iro:robotBAtStagingInterval a iro:Interval ;
+    iro:hasBeginning iro:robotBAtStagingIntervalBegin ;
+    iro:hasEnd iro:robotBAtStagingIntervalEnd .
+
+iro:robotBAtStagingIntervalBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:05:00Z"^^xsd:dateTimeStamp .
+
+iro:robotBAtStagingIntervalEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T11:00:00Z"^^xsd:dateTimeStamp .
+
+iro:stepA1Interval a iro:Interval ;
+    iro:hasBeginning iro:stepA1IntervalBegin ;
+    iro:hasEnd iro:stepA1IntervalEnd .
+
+iro:stepA1IntervalBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:00:00Z"^^xsd:dateTimeStamp .
+
+iro:stepA1IntervalEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:02:00Z"^^xsd:dateTimeStamp .
+
+iro:stepA2Interval a iro:Interval ;
+    iro:hasBeginning iro:stepA2IntervalBegin ;
+    iro:hasEnd iro:stepA2IntervalEnd .
+
+iro:stepA2IntervalBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:02:00Z"^^xsd:dateTimeStamp .
+
+iro:stepA2IntervalEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:04:00Z"^^xsd:dateTimeStamp .
+
+iro:stepA3Interval a iro:Interval ;
+    iro:hasBeginning iro:stepA3IntervalBegin ;
+    iro:hasEnd iro:stepA3IntervalEnd .
+
+iro:stepA3IntervalBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:04:00Z"^^xsd:dateTimeStamp .
+
+iro:stepA3IntervalEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:06:00Z"^^xsd:dateTimeStamp .
+
+iro:stepB1Interval a iro:Interval ;
+    iro:hasBeginning iro:stepB1IntervalBegin ;
+    iro:hasEnd iro:stepB1IntervalEnd .
+
+iro:stepB1IntervalBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:01:00Z"^^xsd:dateTimeStamp .
+
+iro:stepB1IntervalEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:02:00Z"^^xsd:dateTimeStamp .
+
+iro:stepB2Interval a iro:Interval ;
+    iro:hasBeginning iro:stepB2IntervalBegin ;
+    iro:hasEnd iro:stepB2IntervalEnd .
+
+iro:stepB2IntervalBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:02:00Z"^^xsd:dateTimeStamp .
+
+iro:stepB2IntervalEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:04:00Z"^^xsd:dateTimeStamp .
+
+iro:stepB3Interval a iro:Interval ;
+    iro:hasBeginning iro:stepB3IntervalBegin ;
+    iro:hasEnd iro:stepB3IntervalEnd .
+
+iro:stepB3IntervalBegin a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:04:00Z"^^xsd:dateTimeStamp .
+
+iro:stepB3IntervalEnd a iro:Timepoint ;
+    time:inXSDDateTimeStamp "2025-04-15T10:05:00Z"^^xsd:dateTimeStamp .
+
+iro:assemblerOutput a iro:ConnectionPoint,
+        iro:Entity ;
+    iro:connectionPointOf iro:assembler .
+
+iro:boxHolding a iro:Entity,
+        iro:HoldingEpisode ;
+    iro:heldByRobot iro:robotA ;
+    iro:heldObject iro:workpieceBox ;
+    iro:holdingDuring iro:holdingInterval .
+
+iro:clampTool a iro:Entity,
+        iro:PhysicalObject,
+        iro:System,
+        iro:Tool ;
+    iro:hasAvailabilityEpisode iro:clampAvailable ;
+    iro:hasFunction iro:clampingFunction .
+
+iro:feeder a iro:Entity,
+        iro:Machine,
+        iro:PhysicalObject,
+        iro:System ;
+    iro:hasConnectionPoint iro:feederOutput ;
+    iro:hasDirectUpstream iro:assembler ;
+    iro:hasOutput iro:feederOutput .
+
+iro:inspectionInterval a iro:Interval ;
+    iro:before iro:moveAInterval ;
+    iro:hasBeginning iro:inspectionIntervalBegin ;
+    iro:hasEnd iro:inspectionIntervalEnd .
+
+iro:loadingRegion a iro:Entity,
+        iro:SpatialRegion ;
+    iro:regionOfPlace iro:loadingBay ;
+    iro:regionOfSegment iro:segmentB1 .
+
+iro:moveAInterval a iro:Interval ;
+    iro:after iro:inspectionInterval ;
+    iro:hasBeginning iro:moveAIntervalBegin ;
+    iro:hasEnd iro:moveAIntervalEnd .
+
+iro:moveFunction a iro:Entity,
+        iro:Function ;
+    iro:functionOf iro:robotA ;
+    iro:realizedByAction iro:moveEventA .
+
+iro:packagingRegion a iro:Entity,
+        iro:SpatialRegion ;
+    iro:regionOfPlace iro:packagingCell ;
+    iro:regionOfSegment iro:segmentA3 .
+
+iro:pickFunction a iro:Entity,
+        iro:Function ;
+    iro:functionOf iro:robotA ;
+    iro:realizedByAction iro:pickEventA .
+
+iro:plant a iro:Entity,
+        iro:Place ;
+    iro:hasSubpart iro:warehouse ;
+    iro:placeRegion iro:plantRegion .
+
+iro:segmentA1 a iro:Entity,
+        iro:RouteSegment ;
+    iro:segmentOfStep iro:stepA1 ;
+    iro:segmentRegion iro:warehouseRegion .
+
+iro:segmentA2 a iro:Entity,
+        iro:RouteSegment ;
+    iro:segmentOfStep iro:stepA2 ;
+    iro:segmentRegion iro:sharedRouteRegion .
+
+iro:segmentA3 a iro:Entity,
+        iro:RouteSegment ;
+    iro:segmentOfStep iro:stepA3 ;
+    iro:segmentRegion iro:packagingRegion .
+
+iro:segmentB1 a iro:Entity,
+        iro:RouteSegment ;
+    iro:segmentOfStep iro:stepB1 ;
+    iro:segmentRegion iro:loadingRegion .
+
+iro:segmentB2 a iro:Entity,
+        iro:RouteSegment ;
+    iro:segmentOfStep iro:stepB2 ;
+    iro:segmentRegion iro:sharedRouteRegionB .
+
+iro:segmentB3 a iro:Entity,
+        iro:RouteSegment ;
+    iro:segmentOfStep iro:stepB3 ;
+    iro:segmentRegion iro:stagingRegion .
+
+iro:sharedRouteRegion a iro:Entity,
+        iro:SpatialRegion ;
+    iro:PO iro:sharedRouteRegionB ;
+    iro:regionOfPlace iro:sharedCorridor ;
+    iro:regionOfSegment iro:segmentA2 .
+
+iro:sharedRouteRegionB a iro:Entity,
+        iro:SpatialRegion ;
+    iro:regionOfSegment iro:segmentB2 .
+
+iro:warehouseRegion a iro:Entity,
+        iro:SpatialRegion ;
+    iro:DC iro:stagingRegion ;
+    iro:regionOfPlace iro:warehouse ;
+    iro:regionOfSegment iro:segmentA1 .
+
+iro:assembler a iro:Entity,
+        iro:Machine,
+        iro:PhysicalObject,
+        iro:System ;
+    iro:directlyDownstreamOf iro:feeder ;
+    iro:hasConnectionPoint iro:assemblerInput,
+        iro:assemblerOutput ;
+    iro:hasInput iro:assemblerInput ;
+    iro:hasOutput iro:assemblerOutput .
+
+iro:assemblerInput a iro:ConnectionPoint,
+        iro:Entity ;
+    iro:connectionPointOf iro:assembler .
+
+iro:clampingFunction a iro:Entity,
+        iro:Function ;
+    iro:functionOf iro:clampTool,
+        iro:robotA ;
+    iro:realizedByAction iro:releaseEventA .
+
+iro:feederOutput a iro:ConnectionPoint,
+        iro:Entity ;
+    iro:connectionPointOf iro:feeder .
+
+iro:moveEventB a iro:Action,
+        iro:Entity,
+        iro:Event,
+        iro:MoveEvent ;
+    iro:duringInterval iro:moveBInterval ;
+    iro:fromPlace iro:loadingBay ;
+    iro:hasActor iro:robotB ;
+    iro:hasItinerary iro:itineraryB ;
+    iro:hasParticipant iro:robotB ;
+    iro:occursAt iro:stagingArea ;
+    iro:toPlace iro:stagingArea .
+
+iro:stagingRegion a iro:Entity,
+        iro:SpatialRegion ;
+    iro:regionOfPlace iro:stagingArea ;
+    iro:regionOfSegment iro:segmentB3 .
+
+iro:stepA1 a iro:Entity,
+        iro:ItineraryStep ;
+    iro:nextStep iro:stepA2 ;
+    iro:stepAtPlace iro:warehouse ;
+    iro:stepDuring iro:stepA1Interval ;
+    iro:stepHasSegment iro:segmentA1 ;
+    iro:stepOf iro:itineraryA .
+
+iro:stepA3 a iro:Entity,
+        iro:ItineraryStep ;
+    iro:previousStep iro:stepA2 ;
+    iro:stepAtPlace iro:packagingCell ;
+    iro:stepDuring iro:stepA3Interval ;
+    iro:stepHasSegment iro:segmentA3 ;
+    iro:stepOf iro:itineraryA .
+
+iro:stepB1 a iro:Entity,
+        iro:ItineraryStep ;
+    iro:nextStep iro:stepB2 ;
+    iro:stepAtPlace iro:loadingBay ;
+    iro:stepDuring iro:stepB1Interval ;
+    iro:stepHasSegment iro:segmentB1 ;
+    iro:stepOf iro:itineraryB .
+
+iro:stepB3 a iro:Entity,
+        iro:ItineraryStep ;
+    iro:previousStep iro:stepB2 ;
+    iro:stepAtPlace iro:stagingArea ;
+    iro:stepDuring iro:stepB3Interval ;
+    iro:stepHasSegment iro:segmentB3 ;
+    iro:stepOf iro:itineraryB .
+
+iro:loadingBay a iro:Entity,
+        iro:LogisticsPlatform,
+        iro:Place ;
+    iro:placeRegion iro:loadingRegion .
+
+iro:releaseEventA a iro:Action,
+        iro:Entity,
+        iro:Event,
+        iro:ReleaseEvent ;
+    iro:atTimepoint iro:releaseTime ;
+    iro:duringInterval iro:releaseEventInterval ;
+    iro:hasActor iro:robotA ;
+    iro:hasParticipant iro:robotA ;
+    iro:occursAt iro:packagingCell ;
+    iro:realizesFunction iro:clampingFunction ;
+    iro:releasedObject iro:workpieceBox ;
+    iro:triggeredBySystem iro:robotA .
+
+iro:stepA2 a iro:Entity,
+        iro:ItineraryStep ;
+    iro:nextStep iro:stepA3 ;
+    iro:previousStep iro:stepA1 ;
+    iro:stepAtPlace iro:sharedCorridor ;
+    iro:stepDuring iro:stepA2Interval ;
+    iro:stepHasSegment iro:segmentA2 ;
+    iro:stepOf iro:itineraryA .
+
+iro:stepB2 a iro:Entity,
+        iro:ItineraryStep ;
+    iro:nextStep iro:stepB3 ;
+    iro:previousStep iro:stepB1 ;
+    iro:stepAtPlace iro:sharedCorridor ;
+    iro:stepDuring iro:stepB2Interval ;
+    iro:stepHasSegment iro:segmentB2 ;
+    iro:stepOf iro:itineraryB .
+
+iro:itineraryB a iro:Entity,
+        iro:Itinerary ;
+    iro:followedBy iro:robotB ;
+    iro:forMove iro:moveEventB ;
+    iro:hasStep iro:stepB1,
+        iro:stepB2,
+        iro:stepB3 .
+
+iro:pickEventA a iro:Action,
+        iro:Entity,
+        iro:Event,
+        iro:PickEvent ;
+    iro:alongItinerary iro:itineraryA ;
+    iro:atTimepoint iro:pickTime ;
+    iro:hasActor iro:robotA ;
+    iro:hasParticipant iro:robotA ;
+    iro:occursAt iro:warehouse ;
+    iro:pickedObject iro:workpieceBox ;
+    iro:realizesFunction iro:pickFunction ;
+    iro:triggeredBySystem iro:robotA .
+
+iro:sharedCorridor a iro:Entity,
+        iro:Place ;
+    iro:placeRegion iro:sharedRouteRegion .
+
+iro:stagingArea a iro:Entity,
+        iro:Place ;
+    iro:placeRegion iro:stagingRegion .
+
+iro:moveEventA a iro:Action,
+        iro:Entity,
+        iro:Event,
+        iro:MoveEvent ;
+    iro:alongItinerary iro:itineraryA ;
+    iro:duringInterval iro:moveAInterval ;
+    iro:fromPlace iro:warehouse ;
+    iro:hasActor iro:robotA ;
+    iro:hasItinerary iro:itineraryA ;
+    iro:hasParticipant iro:robotA ;
+    iro:occursAt iro:packagingCell ;
+    iro:realizesFunction iro:moveFunction ;
+    iro:toPlace iro:packagingCell ;
+    iro:triggeredBySystem iro:robotA .
+
+iro:robotB a iro:Agent,
+        iro:Entity,
+        iro:Machine,
+        iro:PhysicalObject,
+        iro:Robot,
+        iro:System ;
+    iro:actorIn iro:moveEventB ;
+    iro:followsItinerary iro:itineraryB ;
+    iro:hasLocationAssertion iro:robotBAtLoading,
+        iro:robotBAtSharedCorridor,
+        iro:robotBAtStaging ;
+    iro:participantIn iro:moveEventB .
+
+iro:workpieceBox a iro:Entity,
+        iro:PhysicalObject ;
+    iro:hasAvailabilityEpisode iro:boxAvailableAfterRelease,
+        iro:boxAvailableBeforePick ;
+    iro:hasHoldingEpisodeFor iro:boxHolding ;
+    iro:hasLocationAssertion iro:boxAtWarehouse .
+
+iro:itineraryA a iro:Entity,
+        iro:Itinerary ;
+    iro:followedBy iro:robotA ;
+    iro:forMove iro:moveEventA ;
+    iro:hasAction iro:moveEventA,
+        iro:pickEventA ;
+    iro:hasStep iro:stepA1,
+        iro:stepA2,
+        iro:stepA3 .
+
+iro:packagingCell a iro:Entity,
+        iro:Place ;
+    iro:placeRegion iro:packagingRegion .
+
+iro:warehouse a iro:Entity,
+        iro:Place,
+        iro:Warehouse ;
+    iro:placeRegion iro:warehouseRegion ;
+    iro:subpartOf iro:plant .
+
+iro:robotA a iro:Agent,
+        iro:Entity,
+        iro:Machine,
+        iro:PhysicalObject,
+        iro:Robot,
+        iro:System ;
+    iro:actorIn iro:inspectionAction,
+        iro:moveEventA,
+        iro:pickEventA,
+        iro:releaseEventA ;
+    iro:followsItinerary iro:itineraryA ;
+    iro:hasFunction iro:clampingFunction,
+        iro:moveFunction,
+        iro:pickFunction ;
+    iro:hasHoldingEpisode iro:boxHolding ;
+    iro:hasLocationAssertion iro:robotAAtPackaging,
+        iro:robotAAtSharedCorridor,
+        iro:robotAAtWarehouse ;
+    iro:participantIn iro:inspectionEvent,
+        iro:moveEventA,
+        iro:pickEventA,
+        iro:releaseEventA ;
+    iro:triggersAction iro:moveEventA,
+        iro:pickEventA,
+        iro:releaseEventA .
+

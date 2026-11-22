@@ -1,0 +1,11 @@
+PREFIX iro: <https://example.org/industrial-robot-ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+
+SELECT ?step ?place ?begin
+WHERE {
+  VALUES ?move { iro:moveEventA }
+  ?itinerary iro:forMove ?move ; iro:hasStep ?step .
+  ?step iro:stepAtPlace ?place ; iro:stepDuring ?interval .
+  ?interval iro:hasBeginning/time:inXSDDateTimeStamp ?begin .
+}
+ORDER BY ?begin ?step

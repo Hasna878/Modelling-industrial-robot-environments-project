@@ -1,0 +1,18 @@
+PREFIX iro: <https://example.org/industrial-robot-ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?tool
+WHERE {
+  VALUES (?place ?when) {
+    (iro:warehouse "2025-04-15T09:30:00Z"^^xsd:dateTimeStamp)
+  }
+  ?tool a iro:Tool ; iro:hasAvailabilityEpisode ?episode .
+  ?episode iro:availableAt ?place ; iro:availableDuring ?interval .
+  ?interval iro:hasBeginning/time:inXSDDateTimeStamp ?begin ;
+            iro:hasEnd/time:inXSDDateTimeStamp ?end .
+  # Convert the dateTimeStamp lexicals to dateTime for portable value ordering.
+  FILTER (xsd:dateTime(STR(?begin)) <= xsd:dateTime(STR(?when)) &&
+          xsd:dateTime(STR(?when)) < xsd:dateTime(STR(?end)))
+}
+ORDER BY ?tool

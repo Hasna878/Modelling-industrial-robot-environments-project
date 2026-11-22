@@ -1,0 +1,5 @@
+@prefix : <https://example.org/industrial-robot-ontology#> .
+
+:robot a :Robot .
+:place a :Place .
+:location a :RobotLocation ; :locationOfEntity :robot ; :atPlace :place .

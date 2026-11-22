@@ -1,0 +1,114 @@
+@prefix iro:  <https://example.org/industrial-robot-ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/industrial-robot-ontology/allen>
+    a owl:Ontology ;
+    rdfs:label "Industrial Robot Ontology — Allen Temporal Relations"@en ;
+    rdfs:comment "Allen's qualitative interval relations. This module defines relation properties and their basic OWL characteristics, not composition-table reasoning."@en ;
+    owl:versionInfo "0.1.0" ;
+    owl:imports <https://example.org/industrial-robot-ontology/time> .
+
+iro:before
+    a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:domain iro:Interval ;
+    rdfs:range iro:Interval ;
+    owl:inverseOf iro:after ;
+    rdfs:label "before"@en ;
+    rdfs:comment "Relates an interval to an interval that begins after the first interval has ended."@en .
+
+iro:after
+    a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:domain iro:Interval ;
+    rdfs:range iro:Interval ;
+    owl:inverseOf iro:before ;
+    rdfs:label "after"@en ;
+    rdfs:comment "Relates an interval to an interval that ended before the first interval began; inverse of before."@en .
+
+iro:meets
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Interval ;
+    rdfs:range iro:Interval ;
+    owl:inverseOf iro:metBy ;
+    rdfs:label "meets"@en ;
+    rdfs:comment "Relates an interval to one that starts exactly when the first interval ends."@en .
+
+iro:metBy
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Interval ;
+    rdfs:range iro:Interval ;
+    owl:inverseOf iro:meets ;
+    rdfs:label "met by"@en ;
+    rdfs:comment "Relates an interval to one that ends exactly when the first interval starts; inverse of meets."@en .
+
+iro:overlaps
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Interval ;
+    rdfs:range iro:Interval ;
+    owl:inverseOf iro:overlappedBy ;
+    rdfs:label "overlaps"@en ;
+    rdfs:comment "Relates an interval that starts before and ends during another interval."@en .
+
+iro:overlappedBy
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Interval ;
+    rdfs:range iro:Interval ;
+    owl:inverseOf iro:overlaps ;
+    rdfs:label "overlapped by"@en ;
+    rdfs:comment "Relates an interval that starts during and ends after another interval; inverse of overlaps."@en .
+
+iro:starts
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Interval ;
+    rdfs:range iro:Interval ;
+    owl:inverseOf iro:startedBy ;
+    rdfs:label "starts"@en ;
+    rdfs:comment "Relates an interval to a longer interval with the same beginning."@en .
+
+iro:startedBy
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Interval ;
+    rdfs:range iro:Interval ;
+    owl:inverseOf iro:starts ;
+    rdfs:label "started by"@en ;
+    rdfs:comment "Relates an interval to a shorter interval with the same beginning; inverse of starts."@en .
+
+iro:during
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Interval ;
+    rdfs:range iro:Interval ;
+    owl:inverseOf iro:contains ;
+    rdfs:label "during"@en ;
+    rdfs:comment "Relates an interval that lies strictly within another interval."@en .
+
+iro:contains
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Interval ;
+    rdfs:range iro:Interval ;
+    owl:inverseOf iro:during ;
+    rdfs:label "contains"@en ;
+    rdfs:comment "Relates an interval that strictly contains another interval; inverse of during."@en .
+
+iro:finishes
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Interval ;
+    rdfs:range iro:Interval ;
+    owl:inverseOf iro:finishedBy ;
+    rdfs:label "finishes"@en ;
+    rdfs:comment "Relates an interval that ends with another interval but begins later."@en .
+
+iro:finishedBy
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Interval ;
+    rdfs:range iro:Interval ;
+    owl:inverseOf iro:finishes ;
+    rdfs:label "finished by"@en ;
+    rdfs:comment "Relates an interval that ends with another interval but begins earlier; inverse of finishes."@en .
+
+iro:equalsInterval
+    a owl:ObjectProperty, owl:SymmetricProperty, owl:TransitiveProperty ;
+    rdfs:domain iro:Interval ;
+    rdfs:range iro:Interval ;
+    rdfs:label "equals interval"@en ;
+    rdfs:comment "Relates intervals with the same temporal coverage; symmetric and transitive in OWL. Reflexivity for valid intervals is handled by the qualitative reasoner."@en .

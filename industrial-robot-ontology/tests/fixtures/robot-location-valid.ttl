@@ -1,0 +1,13 @@
+@prefix : <https://example.org/industrial-robot-ontology#> .
+
+:robot a :Robot, :Agent .
+:place a :Place .
+:interval a :Interval .
+:instant a :Timepoint .
+:location a :RobotLocation ;
+    :locationOfEntity :robot ; :atPlace :place ; :validDuring :interval .
+:object a :PhysicalObject .
+:pick a :PickEvent ; :hasActor :robot ; :pickedObject :object ; :occursAt :place ; :atTimepoint :instant .
+:release a :ReleaseEvent ; :hasActor :robot ; :releasedObject :object ; :occursAt :place ; :atTimepoint :instant .
+:holding a :HoldingEpisode ; :heldByRobot :robot ; :heldObject :object ; :holdingDuring :interval .
+:availability a :AvailabilityEpisode ; :availabilityOfObject :object ; :availableAt :place ; :availableDuring :interval .

@@ -1,0 +1,135 @@
+@prefix iro:  <https://example.org/industrial-robot-ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+iro:PickEventShape
+    a sh:NodeShape ;
+    sh:targetClass iro:PickEvent ;
+    rdfs:label "Pick event shape"@en ;
+    rdfs:comment "Checks the explicitly asserted picked object and robot actor; chronological pick rules are handled later by Python."@en ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:pickedObject ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class iro:PhysicalObject ;
+        sh:message "A pick event must identify exactly one pickedObject typed as PhysicalObject."@en ;
+    ] ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:hasActor ;
+        sh:minCount 1 ;
+        sh:class iro:Robot ;
+        sh:message "A pick event must have at least one hasActor value typed as Robot."@en ;
+    ] .
+
+iro:ReleaseEventShape
+    a sh:NodeShape ;
+    sh:targetClass iro:ReleaseEvent ;
+    rdfs:label "Release event shape"@en ;
+    rdfs:comment "Checks the explicitly asserted released object and robot actor; chronological release rules are handled later by Python."@en ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:releasedObject ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class iro:PhysicalObject ;
+        sh:message "A release event must identify exactly one releasedObject typed as PhysicalObject."@en ;
+    ] ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:hasActor ;
+        sh:minCount 1 ;
+        sh:class iro:Robot ;
+        sh:message "A release event must have at least one hasActor value typed as Robot."@en ;
+    ] .
+
+iro:RobotLocationShape
+    a sh:NodeShape ;
+    sh:targetClass iro:RobotLocation ;
+    rdfs:label "Robot location shape"@en ;
+    rdfs:comment "Requires an explicitly asserted robot, place, and interval for each robot location record; it does not rely on the OWL existential restriction."@en ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:locationOfEntity ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class iro:Robot ;
+        sh:message "A robot location must identify exactly one locationOfEntity typed as Robot."@en ;
+    ] ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:atPlace ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class iro:Place ;
+        sh:message "A robot location must identify exactly one atPlace value typed as Place."@en ;
+    ] ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:validDuring ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class iro:Interval ;
+        sh:message "A robot location must identify exactly one validDuring value typed as Interval."@en ;
+    ] .
+
+iro:HoldingEpisodeShape
+    a sh:NodeShape ;
+    sh:targetClass iro:HoldingEpisode ;
+    rdfs:label "Holding episode shape"@en ;
+    rdfs:comment "Requires one explicitly identified robot, held physical object, and interval for each holding episode."@en ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:heldByRobot ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class iro:Robot ;
+        sh:message "A holding episode must identify exactly one heldByRobot value typed as Robot."@en ;
+    ] ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:heldObject ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class iro:PhysicalObject ;
+        sh:message "A holding episode must identify exactly one heldObject typed as PhysicalObject."@en ;
+    ] ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:holdingDuring ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class iro:Interval ;
+        sh:message "A holding episode must identify exactly one holdingDuring interval."@en ;
+    ] .
+
+iro:AvailabilityEpisodeShape
+    a sh:NodeShape ;
+    sh:targetClass iro:AvailabilityEpisode ;
+    rdfs:label "Availability episode shape"@en ;
+    rdfs:comment "Requires one explicitly identified physical object, place, and interval for each availability episode."@en ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:availabilityOfObject ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class iro:PhysicalObject ;
+        sh:message "An availability episode must identify exactly one availabilityOfObject typed as PhysicalObject."@en ;
+    ] ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:availableAt ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class iro:Place ;
+        sh:message "An availability episode must identify exactly one availableAt value typed as Place."@en ;
+    ] ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:availableDuring ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class iro:Interval ;
+        sh:message "An availability episode must identify exactly one availableDuring interval."@en ;
+    ] .

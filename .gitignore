@@ -1,0 +1,24 @@
+# Shared Python environment and local assignment note at the Git root
+/.venv/
+/Instructions.txt
+
+# Python/test caches anywhere in the repository
+**/__pycache__/
+*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.coverage
+**/htmlcov/
+
+# IDE and operating-system files
+**/.idea/
+**/.vscode/
+**/.DS_Store
+**/Thumbs.db
+
+# Temporary and backup files
+*.tmp
+*.bak
+*.swp
+*~

@@ -1,0 +1,8 @@
+PREFIX iro: <https://example.org/industrial-robot-ontology#>
+
+SELECT DISTINCT ?machine
+WHERE {
+  VALUES ?function { iro:pickFunction }
+  ?machine a iro:Machine ; iro:hasFunction ?function .
+}
+ORDER BY ?machine

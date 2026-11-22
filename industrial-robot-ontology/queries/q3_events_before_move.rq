@@ -1,0 +1,26 @@
+PREFIX iro: <https://example.org/industrial-robot-ontology#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?event
+WHERE {
+  VALUES (?robot ?destination ?move) {
+    (iro:robotA iro:packagingCell iro:moveEventA)
+  }
+  ?move a iro:MoveEvent ; iro:hasActor ?robot ; iro:toPlace ?destination ;
+        iro:duringInterval ?moveInterval .
+  ?moveInterval iro:hasBeginning/time:inXSDDateTimeStamp ?moveStart .
+  ?event (iro:hasActor|iro:hasParticipant) ?robot .
+  FILTER (
+    EXISTS {
+      ?event iro:atTimepoint/time:inXSDDateTimeStamp ?eventTime .
+      FILTER (xsd:dateTime(STR(?eventTime)) < xsd:dateTime(STR(?moveStart)))
+    }
+    ||
+    EXISTS {
+      ?event iro:duringInterval ?eventInterval .
+      ?eventInterval iro:before ?moveInterval .
+    }
+  )
+}
+ORDER BY ?event

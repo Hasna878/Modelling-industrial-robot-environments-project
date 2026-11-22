@@ -1,0 +1,179 @@
+@prefix iro:  <https://example.org/industrial-robot-ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+iro:ItineraryShape
+    a sh:NodeShape ;
+    sh:targetClass iro:Itinerary ;
+    rdfs:label "Itinerary shape"@en ;
+    rdfs:comment "Checks that an itinerary is nonempty and forms one reachable, acyclic, ordered chain. Zero-step routes fail; a one-step route is valid as both the first and terminal step."@en ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:hasStep ;
+        sh:minCount 1 ;
+        sh:class iro:ItineraryStep ;
+        sh:message "An itinerary representing a route must contain at least one ItineraryStep."@en ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Each hasStep value must explicitly identify this itinerary with stepOf."@en ;
+        sh:select """
+            PREFIX iro: <https://example.org/industrial-robot-ontology#>
+            SELECT $this ?step
+            WHERE {
+                $this iro:hasStep ?step .
+                FILTER NOT EXISTS { ?step iro:stepOf $this . }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An itinerary must have exactly one first step."@en ;
+        sh:select """
+            PREFIX iro: <https://example.org/industrial-robot-ontology#>
+            SELECT $this
+            WHERE {
+                {
+                    FILTER NOT EXISTS {
+                        $this iro:hasStep ?step .
+                        FILTER NOT EXISTS {
+                            $this iro:hasStep ?predecessor .
+                            ?predecessor iro:nextStep ?step .
+                        }
+                    }
+                }
+                UNION
+                {
+                    $this iro:hasStep ?first1, ?first2 .
+                    FILTER (?first1 != ?first2)
+                    FILTER NOT EXISTS { $this iro:hasStep ?p1 . ?p1 iro:nextStep ?first1 . }
+                    FILTER NOT EXISTS { $this iro:hasStep ?p2 . ?p2 iro:nextStep ?first2 . }
+                }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An itinerary must have exactly one terminal step."@en ;
+        sh:select """
+            PREFIX iro: <https://example.org/industrial-robot-ontology#>
+            SELECT $this
+            WHERE {
+                {
+                    FILTER NOT EXISTS {
+                        $this iro:hasStep ?step .
+                        FILTER NOT EXISTS { ?step iro:nextStep ?successor . }
+                    }
+                }
+                UNION
+                {
+                    $this iro:hasStep ?terminal1, ?terminal2 .
+                    FILTER (?terminal1 != ?terminal2)
+                    FILTER NOT EXISTS { ?terminal1 iro:nextStep ?s1 . }
+                    FILTER NOT EXISTS { ?terminal2 iro:nextStep ?s2 . }
+                }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An itinerary cannot contain a cycle in nextStep."@en ;
+        sh:select """
+            PREFIX iro: <https://example.org/industrial-robot-ontology#>
+            SELECT $this ?step
+            WHERE {
+                $this iro:hasStep ?step .
+                ?step iro:nextStep+ ?step .
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Every itinerary step must be reachable from the itinerary's first step."@en ;
+        sh:select """
+            PREFIX iro: <https://example.org/industrial-robot-ontology#>
+            SELECT $this ?step
+            WHERE {
+                $this iro:hasStep ?step .
+                FILTER NOT EXISTS {
+                    $this iro:hasStep ?first .
+                    FILTER NOT EXISTS {
+                        $this iro:hasStep ?predecessor .
+                        ?predecessor iro:nextStep ?first .
+                    }
+                    ?first iro:nextStep* ?step .
+                }
+            }
+        """ ;
+    ] .
+
+iro:ItineraryStepShape
+    a sh:NodeShape ;
+    sh:targetClass iro:ItineraryStep ;
+    rdfs:label "Itinerary step shape"@en ;
+    rdfs:comment "Checks step ownership, place, interval, and local sequence cardinalities. Full temporal ordering and collision detection are deferred to later reasoning."@en ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:stepOf ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class iro:Itinerary ;
+        sh:message "Every itinerary step must belong to exactly one itinerary."@en ;
+    ] ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:stepAtPlace ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class iro:Place ;
+        sh:message "Every itinerary step must identify exactly one place."@en ;
+    ] ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:stepDuring ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class iro:Interval ;
+        sh:message "Every itinerary step must identify exactly one temporal interval."@en ;
+    ] ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:nextStep ;
+        sh:maxCount 1 ;
+        sh:class iro:ItineraryStep ;
+        sh:message "An itinerary step may have at most one next step."@en ;
+    ] ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:previousStep ;
+        sh:maxCount 1 ;
+        sh:class iro:ItineraryStep ;
+        sh:message "An itinerary step may have at most one previous step."@en ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The next step must belong to the same itinerary as this step."@en ;
+        sh:select """
+            PREFIX iro: <https://example.org/industrial-robot-ontology#>
+            SELECT $this ?next
+            WHERE {
+                $this iro:nextStep ?next .
+                FILTER NOT EXISTS {
+                    $this iro:stepOf ?itinerary .
+                    ?next iro:stepOf ?itinerary .
+                }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The stepOf itinerary must explicitly include this step with hasStep."@en ;
+        sh:select """
+            PREFIX iro: <https://example.org/industrial-robot-ontology#>
+            SELECT $this ?itinerary
+            WHERE {
+                $this iro:stepOf ?itinerary .
+                FILTER NOT EXISTS { ?itinerary iro:hasStep $this . }
+            }
+        """ ;
+    ] .

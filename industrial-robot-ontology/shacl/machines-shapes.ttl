@@ -1,0 +1,76 @@
+@prefix iro:  <https://example.org/industrial-robot-ontology#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+iro:MachineShape
+    a sh:NodeShape ;
+    sh:targetClass iro:Machine ;
+    sh:targetSubjectsOf iro:hasInput, iro:hasOutput ;
+    rdfs:label "Machine shape"@en ;
+    rdfs:comment "Checks the explicitly asserted types of machine input and output points without relying on OWL inference."@en ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:hasInput ;
+        sh:class iro:ConnectionPoint ;
+        sh:message "Every asserted machine input must be explicitly typed as a ConnectionPoint."@en ;
+    ] ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:hasOutput ;
+        sh:class iro:ConnectionPoint ;
+        sh:message "Every asserted machine output must be explicitly typed as a ConnectionPoint."@en ;
+    ] .
+
+iro:ConnectionShape
+    a sh:NodeShape ;
+    sh:targetClass iro:Connection ;
+    rdfs:label "Connection shape"@en ;
+    rdfs:comment "Checks that each connection has exactly two explicitly typed connection-point endpoints."@en ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:connectionPointA ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class iro:ConnectionPoint ;
+        sh:message "A connection must have exactly one connectionPointA value typed as ConnectionPoint."@en ;
+    ] ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:connectionPointB ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class iro:ConnectionPoint ;
+        sh:message "A connection must have exactly one connectionPointB value typed as ConnectionPoint."@en ;
+    ] .
+
+iro:DownstreamConnectionShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf iro:directlyDownstreamOf ;
+    rdfs:label "Downstream machine connection shape"@en ;
+    rdfs:comment "Checks that every directly downstream machine pair is joined from the upstream machine output to the downstream machine input. Either connection endpoint orientation is accepted; no connection is inferred or created."@en ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A directly downstream machine pair must have a connection between the upstream output and downstream input."@en ;
+        sh:select """
+            PREFIX iro: <https://example.org/industrial-robot-ontology#>
+            SELECT $this ?upstream
+            WHERE {
+                $this iro:directlyDownstreamOf ?upstream .
+                FILTER NOT EXISTS {
+                    ?upstream iro:hasOutput ?output .
+                    $this iro:hasInput ?input .
+                    ?connection a iro:Connection ;
+                        iro:connectionPointA ?output ;
+                        iro:connectionPointB ?input .
+                }
+                FILTER NOT EXISTS {
+                    ?upstream iro:hasOutput ?output .
+                    $this iro:hasInput ?input .
+                    ?connection a iro:Connection ;
+                        iro:connectionPointA ?input ;
+                        iro:connectionPointB ?output .
+                }
+            }
+        """ ;
+    ] .

@@ -1,0 +1,127 @@
+@prefix iro:  <https://example.org/industrial-robot-ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/industrial-robot-ontology/events>
+    a owl:Ontology ;
+    rdfs:label "Industrial Robot Ontology — Events"@en ;
+    rdfs:comment "Events, actions, generic movement, participants, temporal and spatial occurrence, and links between functions, triggering systems, and actions."@en ;
+    owl:versionInfo "0.1.0" ;
+    owl:imports
+        <https://example.org/industrial-robot-ontology/machines> ,
+        <https://example.org/industrial-robot-ontology/time> ,
+        <https://example.org/industrial-robot-ontology/space> .
+
+iro:Event
+    a owl:Class ;
+    rdfs:subClassOf iro:Entity ;
+    rdfs:label "Event"@en ;
+    rdfs:comment "Something that occurs at a time or over an interval, at a place, and may involve participants."@en .
+
+iro:Action
+    a owl:Class ;
+    rdfs:subClassOf iro:Event ;
+    rdfs:label "Action"@en ;
+    rdfs:comment "An event involving an actor and potentially having an impact on the environment."@en .
+
+iro:MoveEvent
+    a owl:Class ;
+    rdfs:subClassOf iro:Action ;
+    rdfs:label "Move event"@en ;
+    rdfs:comment "An action in which an actor or moving entity moves from an origin place to a destination place."@en .
+
+iro:atTimepoint
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Event ;
+    rdfs:range iro:Timepoint ;
+    rdfs:label "at timepoint"@en ;
+    rdfs:comment "Relates an event to a timepoint at which it occurs."@en .
+
+iro:duringInterval
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Event ;
+    rdfs:range iro:Interval ;
+    rdfs:label "during interval"@en ;
+    rdfs:comment "Relates an event to the interval during which it occurs."@en .
+
+iro:hasParticipant
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Event ;
+    rdfs:range iro:Agent ;
+    owl:inverseOf iro:participantIn ;
+    rdfs:label "has participant"@en ;
+    rdfs:comment "Relates an event to an agent involved in it."@en .
+
+iro:participantIn
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Agent ;
+    rdfs:range iro:Event ;
+    rdfs:label "participant in"@en ;
+    rdfs:comment "Relates an agent to an event in which it participates; inverse of hasParticipant."@en .
+
+iro:hasActor
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Action ;
+    rdfs:range iro:Agent ;
+    owl:inverseOf iro:actorIn ;
+    rdfs:label "has actor"@en ;
+    rdfs:comment "Relates an action to the agent that performs it."@en .
+
+iro:actorIn
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Agent ;
+    rdfs:range iro:Action ;
+    rdfs:label "actor in"@en ;
+    rdfs:comment "Relates an agent to an action it performs; inverse of hasActor."@en .
+
+iro:occursAt
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Event ;
+    rdfs:range iro:Place ;
+    rdfs:label "occurs at"@en ;
+    rdfs:comment "Relates an event to the place where it occurs."@en .
+
+iro:realizesFunction
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Action ;
+    rdfs:range iro:Function ;
+    owl:inverseOf iro:realizedByAction ;
+    rdfs:label "realizes function"@en ;
+    rdfs:comment "Relates an action to the function whose triggering it realizes."@en .
+
+iro:realizedByAction
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Function ;
+    rdfs:range iro:Action ;
+    rdfs:label "realized by action"@en ;
+    rdfs:comment "Relates a function to an action that realizes it; inverse of realizesFunction."@en .
+
+iro:triggeredBySystem
+    a owl:ObjectProperty ;
+    rdfs:domain iro:Action ;
+    rdfs:range iro:System ;
+    owl:inverseOf iro:triggersAction ;
+    rdfs:label "triggered by system"@en ;
+    rdfs:comment "Relates an action to the system whose function trigger produced it; this is distinct from the agent performing the action."@en .
+
+iro:triggersAction
+    a owl:ObjectProperty ;
+    rdfs:domain iro:System ;
+    rdfs:range iro:Action ;
+    rdfs:label "triggers action"@en ;
+    rdfs:comment "Relates a system to an action produced by triggering one of its functions; inverse of triggeredBySystem."@en .
+
+iro:fromPlace
+    a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain iro:MoveEvent ;
+    rdfs:range iro:Place ;
+    rdfs:label "from place"@en ;
+    rdfs:comment "Relates a move event to its origin place; at most one origin is allowed."@en .
+
+iro:toPlace
+    a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain iro:MoveEvent ;
+    rdfs:range iro:Place ;
+    rdfs:label "to place"@en ;
+    rdfs:comment "Relates a move event to its destination place; at most one destination is allowed."@en .

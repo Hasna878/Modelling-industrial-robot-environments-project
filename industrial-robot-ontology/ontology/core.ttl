@@ -1,0 +1,27 @@
+@prefix iro:  <https://example.org/industrial-robot-ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/industrial-robot-ontology/core>
+    a owl:Ontology ;
+    rdfs:label "Industrial Robot Ontology — Core"@en ;
+    rdfs:comment "Foundational entity classes reused by the industrial robot ontology modules."@en ;
+    owl:versionInfo "0.1.0" .
+
+iro:Entity
+    a owl:Class ;
+    rdfs:label "Entity"@en ;
+    rdfs:comment "A general individual represented in the industrial environment model."@en .
+
+iro:Agent
+    a owl:Class ;
+    rdfs:subClassOf iro:Entity ;
+    rdfs:label "Agent"@en ;
+    rdfs:comment "An entity that can act or participate in events."@en .
+
+iro:PhysicalObject
+    a owl:Class ;
+    rdfs:subClassOf iro:Entity ;
+    rdfs:label "Physical object"@en ;
+    rdfs:comment "A physical entity that may be manipulated or connected to other physical entities."@en .

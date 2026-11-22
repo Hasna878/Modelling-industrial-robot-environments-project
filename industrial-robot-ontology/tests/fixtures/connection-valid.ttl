@@ -1,0 +1,8 @@
+@prefix : <https://example.org/industrial-robot-ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+:upstream a :Machine ; :hasOutput :out .
+:downstream a :Machine ; :hasInput :in ; :directlyDownstreamOf :upstream .
+:out a :ConnectionPoint .
+:in a :ConnectionPoint .
+:link a :Connection ; :connectionPointA :out ; :connectionPointB :in .

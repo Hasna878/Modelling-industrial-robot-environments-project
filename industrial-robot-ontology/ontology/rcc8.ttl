@@ -1,0 +1,71 @@
+@prefix iro:  <https://example.org/industrial-robot-ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/industrial-robot-ontology/rcc8>
+    a owl:Ontology ;
+    rdfs:label "Industrial Robot Ontology — RCC8 Spatial Relations"@en ;
+    rdfs:comment "The eight qualitative RCC8 region relations. This module defines relation properties and their basic OWL characteristics, not composition-table reasoning."@en ;
+    owl:versionInfo "0.1.0" ;
+    owl:imports <https://example.org/industrial-robot-ontology/space> .
+
+iro:DC
+    a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:domain iro:SpatialRegion ;
+    rdfs:range iro:SpatialRegion ;
+    rdfs:label "disconnected"@en ;
+    rdfs:comment "Relates spatial regions that do not share points."@en .
+
+iro:EC
+    a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:domain iro:SpatialRegion ;
+    rdfs:range iro:SpatialRegion ;
+    rdfs:label "externally connected"@en ;
+    rdfs:comment "Relates spatial regions whose boundaries touch while their interiors do not overlap."@en .
+
+iro:PO
+    a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:domain iro:SpatialRegion ;
+    rdfs:range iro:SpatialRegion ;
+    rdfs:label "partially overlapping"@en ;
+    rdfs:comment "Relates spatial regions whose interiors overlap, where neither region contains the other."@en .
+
+iro:EQ
+    a owl:ObjectProperty, owl:SymmetricProperty, owl:TransitiveProperty ;
+    rdfs:domain iro:SpatialRegion ;
+    rdfs:range iro:SpatialRegion ;
+    rdfs:label "spatially equal"@en ;
+    rdfs:comment "Relates spatial regions with the same spatial extent; symmetric and transitive in OWL. Reflexivity for valid spatial regions is handled by the qualitative reasoner."@en .
+
+iro:TPP
+    a owl:ObjectProperty ;
+    rdfs:domain iro:SpatialRegion ;
+    rdfs:range iro:SpatialRegion ;
+    owl:inverseOf iro:TPPi ;
+    rdfs:label "tangential proper part"@en ;
+    rdfs:comment "Relates a region that is a proper part of another and touches its boundary."@en .
+
+iro:TPPi
+    a owl:ObjectProperty ;
+    rdfs:domain iro:SpatialRegion ;
+    rdfs:range iro:SpatialRegion ;
+    owl:inverseOf iro:TPP ;
+    rdfs:label "tangential proper part inverse"@en ;
+    rdfs:comment "Relates a region that tangentially contains another; inverse of TPP."@en .
+
+iro:NTPP
+    a owl:ObjectProperty ;
+    rdfs:domain iro:SpatialRegion ;
+    rdfs:range iro:SpatialRegion ;
+    owl:inverseOf iro:NTPPi ;
+    rdfs:label "non-tangential proper part"@en ;
+    rdfs:comment "Relates a region that is a proper part of another without touching its boundary."@en .
+
+iro:NTPPi
+    a owl:ObjectProperty ;
+    rdfs:domain iro:SpatialRegion ;
+    rdfs:range iro:SpatialRegion ;
+    owl:inverseOf iro:NTPP ;
+    rdfs:label "non-tangential proper part inverse"@en ;
+    rdfs:comment "Relates a region that non-tangentially contains another; inverse of NTPP."@en .

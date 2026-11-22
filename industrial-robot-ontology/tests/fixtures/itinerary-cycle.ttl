@@ -1,0 +1,10 @@
+@prefix : <https://example.org/industrial-robot-ontology#> .
+
+:route a :Itinerary ; :hasStep :step1, :step2 .
+:step1 a :ItineraryStep ; :stepOf :route ; :stepAtPlace :place1 ; :stepDuring :interval1 ; :nextStep :step2 .
+:step2 a :ItineraryStep ; :stepOf :route ; :stepAtPlace :place2 ; :stepDuring :interval2 ; :nextStep :step1 ; :previousStep :step1 .
+:step1 :previousStep :step2 .
+:place1 a :Place .
+:place2 a :Place .
+:interval1 a :Interval .
+:interval2 a :Interval .

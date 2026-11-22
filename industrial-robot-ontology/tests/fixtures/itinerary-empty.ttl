@@ -1,0 +1,3 @@
+@prefix : <https://example.org/industrial-robot-ontology#> .
+
+:route a :Itinerary .

@@ -1,0 +1,4 @@
+@prefix : <https://example.org/industrial-robot-ontology#> .
+
+:point a :ConnectionPoint .
+:link a :Connection ; :connectionPointA :point .

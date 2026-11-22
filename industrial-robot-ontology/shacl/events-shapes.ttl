@@ -1,0 +1,90 @@
+@prefix iro:  <https://example.org/industrial-robot-ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+iro:EventShape
+    a sh:NodeShape ;
+    sh:targetClass iro:Event, iro:Action, iro:MoveEvent, iro:PickEvent, iro:ReleaseEvent ;
+    rdfs:label "Event occurrence shape"@en ;
+    rdfs:comment "Checks event time and place references. The explicit targets cover known event subclasses without requiring the validator to perform OWL subclass inference."@en ;
+    sh:or (
+        [ a sh:PropertyShape ;
+          sh:path iro:atTimepoint ;
+          sh:minCount 1 ;
+          sh:class iro:Timepoint ;
+          sh:message "A punctual event must refer to a Timepoint."@en ]
+        [ a sh:PropertyShape ;
+          sh:path iro:duringInterval ;
+          sh:minCount 1 ;
+          sh:class iro:Interval ;
+          sh:message "A duration event must refer to an Interval."@en ]
+    ) ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:occursAt ;
+        sh:minCount 1 ;
+        sh:class iro:Place ;
+        sh:message "An event in this scenario must have an occursAt value typed as Place."@en ;
+    ] .
+
+iro:ActionActorShape
+    a sh:NodeShape ;
+    sh:targetClass iro:Action, iro:MoveEvent, iro:PickEvent, iro:ReleaseEvent ;
+    rdfs:label "Action actor shape"@en ;
+    rdfs:comment "Checks that every action has at least one explicitly typed Agent actor."@en ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:hasActor ;
+        sh:minCount 1 ;
+        sh:class iro:Agent ;
+        sh:message "Every action must have at least one hasActor value typed as Agent."@en ;
+    ] .
+
+iro:MoveEventShape
+    a sh:NodeShape ;
+    sh:targetClass iro:MoveEvent ;
+    rdfs:label "Move event shape"@en ;
+    rdfs:comment "Checks that a move event explicitly has one origin, one destination, and one duration interval."@en ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:fromPlace ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class iro:Place ;
+        sh:message "A move event must have exactly one fromPlace value typed as Place."@en ;
+    ] ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:toPlace ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class iro:Place ;
+        sh:message "A move event must have exactly one toPlace value typed as Place."@en ;
+    ] ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path iro:duringInterval ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class iro:Interval ;
+        sh:message "A move event must have exactly one duringInterval value typed as Interval."@en ;
+    ] .
+
+iro:TriggeredFunctionConsistencyShape
+    a sh:NodeShape ;
+    sh:targetClass iro:Action, iro:MoveEvent, iro:PickEvent, iro:ReleaseEvent ;
+    rdfs:label "Triggered function consistency shape"@en ;
+    rdfs:comment "When an action states both a triggering system and a realized function, checks that the system possesses that function."@en ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The triggering system must have the function realized by the action."@en ;
+        sh:select """
+            PREFIX iro: <https://example.org/industrial-robot-ontology#>
+            SELECT $this ?system ?function
+            WHERE {
+                $this iro:triggeredBySystem ?system ;
+                      iro:realizesFunction ?function .
+                FILTER NOT EXISTS { ?system iro:hasFunction ?function . }
+            }
+        """ ;
+    ] .

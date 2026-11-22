@@ -1,0 +1,10 @@
+@prefix : <https://example.org/industrial-robot-ontology#> .
+
+:robot a :Robot, :Agent .
+:system a :System .
+:function a :Function .
+:place a :Place .
+:instant a :Timepoint .
+:action a :Action ;
+    :hasActor :robot ; :atTimepoint :instant ; :occursAt :place ;
+    :triggeredBySystem :system ; :realizesFunction :function .

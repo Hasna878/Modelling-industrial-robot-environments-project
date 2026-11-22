@@ -1,0 +1,17 @@
+@prefix iro:  <https://example.org/industrial-robot-ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/industrial-robot-ontology/functions>
+    a owl:Ontology ;
+    rdfs:label "Industrial Robot Ontology — Functions"@en ;
+    rdfs:comment "Foundational vocabulary for functions that may be associated with systems and realized by actions."@en ;
+    owl:versionInfo "0.1.0" ;
+    owl:imports <https://example.org/industrial-robot-ontology/core> .
+
+iro:Function
+    a owl:Class ;
+    rdfs:subClassOf iro:Entity ;
+    rdfs:label "Function"@en ;
+    rdfs:comment "A capability that is present in a system and can be triggered to produce an action."@en .

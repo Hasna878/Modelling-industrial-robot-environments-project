@@ -1,0 +1,9 @@
+@prefix : <https://example.org/industrial-robot-ontology#> .
+
+:upstream a :Machine ; :hasOutput :out .
+:downstream a :Machine ; :hasInput :in ; :directlyDownstreamOf :upstream .
+:out a :ConnectionPoint .
+:in a :ConnectionPoint .
+:otherA a :ConnectionPoint .
+:otherB a :ConnectionPoint .
+:unrelatedLink a :Connection ; :connectionPointA :otherA ; :connectionPointB :otherB .
