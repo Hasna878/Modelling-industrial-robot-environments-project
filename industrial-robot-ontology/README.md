@@ -113,8 +113,4 @@ convention](docs/ontology_overview.md#time-representation).
 
 ## AI assistance
 
-AI assistance was used during ontology design, implementation scaffolding,
-documentation drafting, and test development. The implementation was checked
-with automated parsing, coverage, validation, reasoning, and test commands
-listed above. The student team remains responsible for reviewing the design,
-sources, and final submission.
+We used AI tools to help brainstorm the ontology design, set up initial code scaffolding, draft documentation, and write tests. To ensure accuracy, we verified the implementation using the automated parsing, validation, reasoning, and testing commands listed above. Our team manually reviewed all sources, design choices, and the final submission.
