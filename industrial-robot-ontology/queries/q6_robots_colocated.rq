@@ -1,5 +1,6 @@
 PREFIX iro: <https://example.org/industrial-robot-ontology#>
 PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 SELECT DISTINCT ?robotA ?robotB ?place ?startA ?endA ?startB ?endB
 WHERE {

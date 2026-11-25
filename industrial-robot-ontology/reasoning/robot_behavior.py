@@ -490,7 +490,7 @@ class _History:
                     # episode begins at that same boundary and does not overlap.
                     availability = [
                         ep for ep in self.availability
-                        if ep.entity == action.obj and ep.interval.start <= at <= ep.interval.end
+                        if ep.entity == action.obj and ep.interval.start <= at < ep.interval.end
                     ]
                     if not availability:
                         self.issue("unknown", "availability_unknown", "No availability episode covers the pick time.", action.node)
